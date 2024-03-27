@@ -1,8 +1,6 @@
 
-
-bool BotPlaner::algo2SwapNodes(Graph &g, int planeIdx) {
+bool BotPlaner::algo2SwapNodes(Graph &g, int planeIdx, int currentNode) {
     auto &qPlaneState = mPlaneStates[planeIdx];
-    int currentNode = qPlaneState.currentNode;
     int nextNode = g.nodeState[currentNode].nextNode;
     int prevNode = g.nodeState[currentNode].cameFrom;
     if(nextNode == -1 || prevNode == -1) {
@@ -17,6 +15,8 @@ bool BotPlaner::algo2SwapNodes(Graph &g, int planeIdx) {
 
     /* cost/gain of nodes stays the same, but edges change */
     auto currentCost = qPlaneState.currentCost;
+    assert(g.adjMatrix[prevNode][currentNode].duration >= 0);
+    assert(g.adjMatrix[currentNode][nextNode].duration >= 0);
     currentCost -= g.adjMatrix[prevNode][currentNode].cost;
     currentCost -= g.adjMatrix[currentNode][nextNode].cost;
     if (overnextNode != -1) {
@@ -33,7 +33,13 @@ bool BotPlaner::algo2SwapNodes(Graph &g, int planeIdx) {
     if (currentTime.getDate() < g.nodeInfo[nextNode].earliest) {
         currentTime.setDate(g.nodeInfo[nextNode].earliest);
     }
+
+    if(currentTime.getDate() > g.nodeInfo[nextNode].latest) {
+        return false;
+    }
     assert(currentTime.getDate() <= g.nodeInfo[nextNode].latest);
+
+
     auto startTimeNextNode = qPlaneState.currentTime;
     qPlaneState.currentTime += g.nodeInfo[nextNode].duration;
 
