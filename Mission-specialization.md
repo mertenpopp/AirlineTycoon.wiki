@@ -15,4 +15,24 @@ Different starting planes
 Max. two gates
 Higher chance to rent mission cities
 
+DIFF_ADDON01:
+All planes Zustand = 60
+
+DIFF_ADDON02:
+First time freight access?
+
+DIFF_ADDON03:
+Generating special freight jobs
+
+DIFF_ADDON06:
+No travel holding
+Start image is 30%
+
+DIFF_ADDON07
+All planes Zustand = 35
+
+DIFF_ADDON09
+Generating Uhrig flights
+No initial 2 jobs in planner
+
 
