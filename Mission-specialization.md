@@ -50,3 +50,4 @@ Image drops by 20% on day 55.
 Random plane lost on day 40.
 All planes damaged by 40% on day 35.
 All workers made unhappy by 45% on day 20 and day 45.
+No used planes between days 40 and 50.
