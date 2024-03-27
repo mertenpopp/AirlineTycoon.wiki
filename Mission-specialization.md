@@ -39,4 +39,14 @@ DIFF_ATFS06:
 Additional sabotage
 
 DIFF_ATFS09 / DIFF_ATFS10:
-Computer gets kerosine tanks
+Computer gets kerosene tanks
+Kerosene price manipulations
+
+DIFF_ATFS10:
+No flight premiums between days 20 - 30.
+No freight premiums between days 25 - 35.
+Stock price drops 80% on day 18.
+Image drops by 20% on day 55.
+Random plane lost on day 40.
+All planes damaged by 40% on day 35.
+All workers made unhappy by 45% on day 20 and day 45.
