@@ -35,4 +35,8 @@ DIFF_ADDON09
 Generating Uhrig flights
 No initial 2 jobs in planner
 
+DIFF_ATFS06:
+Additional sabotage
 
+DIFF_ATFS09 / DIFF_ATFS10:
+Computer gets kerosine tanks
