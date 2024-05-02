@@ -19,7 +19,7 @@ DIFF_ADDON01:
 * All planes Zustand = 60
 
 DIFF_ADDON02:
-* 1. First time freight access?
+* First time freight access
 
 DIFF_ADDON03:
 * Generating special freight jobs
