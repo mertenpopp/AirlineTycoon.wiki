@@ -39,46 +39,46 @@ You are not allowed to call the following functions:
 
 Further restrictions apply:
 - Call GameMechanic::endStrike(PLAYER &qPlayer, EndStrikeMode mode) only with EndStrikeMode::Drunk as second parameter
-- Only call GameMechanic::endStrike if item horse shoe has been given to the drunk guy
+- Only call GameMechanic::endStrike if item horse shoe has been given to the trinker (check via qPlayer.TrinkerTrust == TRUE)
 - A call to GameMechanic::killFlightJob(PLAYER &qPlayer, SLONG par1, bool payFine) must use payFine == true
 - A call to GameMechanic::killFreightJob(PLAYER &qPlayer, SLONG par1, bool payFine) must use payFine == true
 
 Bank actions
 ------------
 
-They are all performed in the bank.
+Bank actions are all performed in the bank. All action IDs listed in this section thus lead to the same room.
 
-bool GameMechanic::takeOutCredit(qPlayer, amountToRaise):
-Go to the bank room and raise money. Call qPlayer.CalcCreditLimit() to find out how much can be raised.
-Total amount of money owed is stored in qPlayer.Credit. Note that this is a loan an interest has to be paid.
+`bool GameMechanic::takeOutCredit(qPlayer, amountToRaise)`
+Call this to take out a loan. Call qPlayer.CalcCreditLimit() to find out how much money can be raised.
+Total amount of money owed is stored in qPlayer.Credit. Note that this is a loan and interest has to be paid.
 Recommended action ID: ACTION_RAISEMONEY
 
-bool GameMechanic::payBackCredit(qPlayer, amountToPayBack):
-Go to the bank room and pay back your loans. Total amount owed is stored in qPlayer.Credit.
+`bool GameMechanic::payBackCredit(qPlayer, amountToPayBack)`
+Call this to pay back your loans. Total amount owed is stored in qPlayer.Credit.
 Recommended action ID: ACTION_DROPMONEY
 
-bool GameMechanic::emitStock(PLAYER &qPlayer, SLONG neueAktien, SLONG mode):
+`bool GameMechanic::emitStock(PLAYER &qPlayer, SLONG neueAktien, SLONG mode)`
 Issue new shares. Good way to make more money, however, reduces stock price and more float means competitors could take you over.
 Analyze the code to see how the mode affects how much money is made and by how much the stock drops.
 Recommended action ID: ACTION_EMITSHARES
 
-bool GameMechanic::setDividend(PLAYER &qPlayer, SLONG dividend):
-Set the dividend for the airline’s stock. Higher divident costs more money but improves stock price. Note that increases in divident have a delay before they take effect.
+`bool GameMechanic::setDividend(PLAYER &qPlayer, SLONG dividend)`
+Set the dividend for the airline’s stock. Higher dividend costs more money but improves stock price. Note that increases in dividend have a delay before they take effect.
 Recommended action ID: ACTION_SET_DIVIDEND
 
-std::pair<bool, __int64> GameMechanic::buyStock(PLAYER &qPlayer, SLONG airlineNum, SLONG amount, bool commit):
+`bool GameMechanic::buyStock(PLAYER &qPlayer, SLONG airlineNum, SLONG amount)`
 Purchase shares in another airline identified by airlineNum. Analyze the code to see how high the bank fee is.
 If commit == false, no action is made. The second return value gives the total amount of money that will be spent.
 Note that stock price will increase.
 Recommended action ID: ACTION_BUYSHARES
 
-std::pair<bool, __int64> GameMechanic::sellStock(PLAYER &qPlayer, SLONG airlineNum, SLONG amount, bool commit):
+`std::pair<bool, __int64> GameMechanic::sellStock(PLAYER &qPlayer, SLONG airlineNum, SLONG amount, bool commit)`
 Sell shares held in another airline identified by airlineNum. Analyze the code to see how high the bank fee is.
 If commit == false, no action is made. The second return value gives the total amount of money that will be gained.
 Note that stock price will decrease.
 Recommended action ID: ACTION_SELLSHARES
 
-bool GameMechanic::overtakeAirline(PLAYER &qPlayer, SLONG targetAirline, bool liquidate):
+`bool GameMechanic::overtakeAirline(PLAYER &qPlayer, SLONG targetAirline, bool liquidate)`
 Action for trying to take over another airline via stock acquisition. Airline is taken over with all planes, routes, money and debt. Parameter liquidate can be used to erase airline completely instead.
 The function canOvertakeAirline() checks whether the target is valid, whether you have enough stock (>= 50%), and whether the enemy blocks acquisitation by owning stock from your airline (>= 30%).
 Recommended action ID: ACTION_OVERTAKE_AIRLINE
@@ -86,32 +86,42 @@ Recommended action ID: ACTION_OVERTAKE_AIRLINE
 Action ID ACTION_VISITBANK can be used for a generic action for bank interactions.
 
 
-Agent / booking / freight actions
+Flight jobs / freight jobs actions
 ---------------------------------
 
-These actions send the bot to the special offices where flight jobs can be taken.
+These actions send the bot to the special offices where flight jobs can be viewed and taken.
 
 bool GameMechanic::takeLastMinuteJob(PLAYER &qPlayer, SLONG jobId, SLONG &outObjectId):
 Pick last-minute job. These can go from any city to any other city and typically need to be completed either today or tomorrow. Plane must have required number of seats at least. Plane needs to be able to travel the required distance. There is a premium if completed on time, otherwise, a fine has to be paid. Some jobs have a fine of zero.
-Recommended action ID: ACTION_CHECKAGENT1
+Action ID to access room: ACTION_CHECKAGENT1
 
-bool GameMechanic::takeFlightJob(PLAYER &qPlayer, SLONG jobId, SLONG &outObjectId):
-Take regular flight job. These will connect the home airport with any other city. Plane must have required number of seats at least. Plane needs to be able to travel the required distance. There is a premium if completed on time, otherwise, a fine has to be paid. Some jobs have a fine of zero.
-Recommended action ID: ACTION_CHECKAGENT2
+Action ID to access room: ACTION_CHECKAGENT2
+Only while performing this action, the global array ReisebueroAuftraege may be accessed. Never write to this array.
+Browse this array to find suitable flights. All flights here will connect the home airport with any other city. Plane must have required number of seats at least. Plane needs to be able to travel the required distance. There is a premium if completed on time. If flight has been taken but not completed on time, a fine has to be paid. Some jobs have a fine of zero.
+You can pick a flight job using:
+`bool GameMechanic::takeFlightJob(PLAYER &qPlayer, SLONG jobId, SLONG &outObjectId)`
+Job will be added to qPlayer.Auftraege and can be found using outObjectId.
 
 bool GameMechanic::takeFreightJob(PLAYER &qPlayer, SLONG jobId, SLONG &outObjectId):
 Take freight job. These can go from any city to any other city. Total freight volume can be transported via multiple trips and/or planes. Plane needs to be able to travel the required distance. There is a premium if total freight volume was transported on time, otherwise, a fine has to be paid. Some jobs have a fine of zero.
-Recommended action ID: ACTION_CHECKAGENT3
+Action ID to access room: ACTION_CHECKAGENT3
 
 bool GameMechanic::takeInternationalFlightJob(PLAYER &qPlayer, SLONG cityId, SLONG jobId, SLONG &outObjectId):
 Office-side international call action. You can call any number of your international offices to take passenger flight jobs. They all either start or land in the city you are calling. Otherwise, the same rules as for the jobs picked up by ACTION_CHECKAGENT2 apply. Use the following function to check if a specific city can be called: bool GameMechanic::canCallInternational(PLAYER &qPlayer, SLONG cityId)
-Recommended action ID: ACTION_CALL_INTERNATIONAL
+Action ID to access room: ACTION_CALL_INTERNATIONAL
 
 bool GameMechanic::takeInternationalFreightJob(PLAYER &qPlayer, SLONG cityId, SLONG jobId, SLONG &outObjectId):
 Office-side international call action. You can call any number of your international offices to take freight flight jobs. They all either start or land in the city you are calling. Otherwise, the same rules as for the jobs picked up by ACTION_CHECKAGENT3 apply. Use the following function to check if a specific city can be called: bool GameMechanic::canCallInternational(PLAYER &qPlayer, SLONG cityId)
-Recommended action ID: ACTION_CALL_INTERNATIONAL
+Action ID to access room: ACTION_CALL_INTERNATIONAL
 
 ACTION_CALL_INTER_HANDY can be used for a special “no-walk” international-call action; it does not require a location walk and is thus faster.
+The item "phone" is required.
+
+Flight planning
+----------------
+
+fuel
+empty flight
 
 /* TODO: Planning */
 bool GameMechanic::killFlightJob(PLAYER &qPlayer, SLONG par1, bool payFine)
