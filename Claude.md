@@ -79,6 +79,7 @@ Note that stock price will decrease.
 Recommended action ID: ACTION_SELLSHARES
 
 `bool GameMechanic::overtakeAirline(PLAYER &qPlayer, SLONG targetAirline, bool liquidate)`
+
 Action for trying to take over another airline via stock acquisition. Airline is taken over with all planes, routes, money and debt. Parameter liquidate can be used to erase airline completely instead.
 The function canOvertakeAirline() checks whether the target is valid, whether you have enough stock (>= 50%), and whether the enemy blocks acquisitation by owning stock from your airline (>= 30%).
 Recommended action ID: ACTION_OVERTAKE_AIRLINE
