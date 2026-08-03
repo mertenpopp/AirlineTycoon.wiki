@@ -121,37 +121,78 @@ Flight jobs / freight jobs actions
 
 These actions send the bot to the special offices where flight jobs can be viewed and taken.
 
+### Last minute jobs
+
 Action ID to access room: ACTION_CHECKAGENT1
+
 Only while performing this action, the global array LastMinuteAuftraege may be accessed. Never write to this array.
 Browse this array to find suitable flights. All flights here can go from any city to any other city and typically need to be completed either today or tomorrow. Plane must have required number of seats at least. Plane needs to be able to travel the required distance. There is a premium if completed on time. If flight has been taken but not completed on time, a fine has to be paid. Some jobs have a fine of zero.
 You can pick a flight job using:
+
 `bool GameMechanic::takeLastMinuteJob(PLAYER &qPlayer, SLONG jobId, SLONG &outObjectId)`
+
 Job will be added to qPlayer.Auftraege and can be found using outObjectId.
 
+### Travel agency jobs
 
 Action ID to access room: ACTION_CHECKAGENT2
+
 Only while performing this action, the global array ReisebueroAuftraege may be accessed. Never write to this array.
 Browse this array to find suitable flights. All flights here will connect the home airport with any other city. Plane must have required number of seats at least. Plane needs to be able to travel the required distance. There is a premium if completed on time. If flight has been taken but not completed on time, a fine has to be paid. Some jobs have a fine of zero.
 You can pick a flight job using:
+
 `bool GameMechanic::takeFlightJob(PLAYER &qPlayer, SLONG jobId, SLONG &outObjectId)`
+
 Job will be added to qPlayer.Auftraege and can be found using outObjectId.
 
+### Freight jobs
 
 Action ID to access room: ACTION_CHECKAGENT3
+
 Only while performing this action, the global array gFrachten may be accessed. Never write to this array.
 Browse this array to find suitable flights. All flights here can go from any city to any other city. Total freight volume can be transported via multiple trips and/or planes. Plane needs to be able to travel the required distance. There is a premium if total freight volume was transported on time, otherwise, a fine has to be paid. Some jobs have a fine of zero.
 You can pick a freight job using:
+
 `bool GameMechanic::takeFreightJob(PLAYER &qPlayer, SLONG jobId, SLONG &outObjectId):`
+
 Job will be added to qPlayer.Frachten and can be found using outObjectId.
 
+### International jobs (passenger flights)
 
-bool GameMechanic::takeInternationalFlightJob(PLAYER &qPlayer, SLONG cityId, SLONG jobId, SLONG &outObjectId):
-Office-side international call action. You can call any number of your international offices to take passenger flight jobs. They all either start or land in the city you are calling. Otherwise, the same rules as for the jobs picked up by ACTION_CHECKAGENT2 apply. Use the following function to check if a specific city can be called: bool GameMechanic::canCallInternational(PLAYER &qPlayer, SLONG cityId)
+Each airline can purchase offices in other cities. They grant access to additional flight jobs.
+
 Action ID to access room: ACTION_CALL_INTERNATIONAL
 
-bool GameMechanic::takeInternationalFreightJob(PLAYER &qPlayer, SLONG cityId, SLONG jobId, SLONG &outObjectId):
-Office-side international call action. You can call any number of your international offices to take freight flight jobs. They all either start or land in the city you are calling. Otherwise, the same rules as for the jobs picked up by ACTION_CHECKAGENT3 apply. Use the following function to check if a specific city can be called: bool GameMechanic::canCallInternational(PLAYER &qPlayer, SLONG cityId)
+You can call any number of your international offices to take passenger flight jobs. They all either start or land in the city you are calling. Otherwise, the same rules as for the jobs picked up by ACTION_CHECKAGENT2 apply. Use the following function to check if a specific city can be called:
+
+`bool GameMechanic::canCallInternational(PLAYER &qPlayer, SLONG cityId)`
+
+Only while performing this action and after canCallInternational() was checked with the cityId, the global array AuslandsAuftraege[cityId] may be accessed. Never write to this array.
+
+You can pick a flight job using:
+
+`bool GameMechanic::takeInternationalFlightJob(PLAYER &qPlayer, SLONG cityId, SLONG jobId, SLONG &outObjectId)`
+
+Job will be added to qPlayer.Auftraege and can be found using outObjectId.
+
+### International jobs (freight jobs)
+
+Each airline can purchase offices in other cities. They grant access to additional freight jobs.
+
 Action ID to access room: ACTION_CALL_INTERNATIONAL
+You can call any number of your international offices to take freight flight jobs. They all either start or land in the city you are calling. Otherwise, the same rules as for the jobs picked up by ACTION_CHECKAGENT3 apply. Use the following function to check if a specific city can be called:
+
+`bool GameMechanic::canCallInternational(PLAYER &qPlayer, SLONG cityId)`
+
+Only while performing this action and after canCallInternational() was checked with the cityId, the global array AuslandsFrachten[cityId] may be accessed. Never write to this array.
+
+You can pick a freight job using:
+
+`bool GameMechanic::takeInternationalFreightJob(PLAYER &qPlayer, SLONG cityId, SLONG jobId, SLONG &outObjectId)`
+
+Job will be added to qPlayer.Frachten and can be found using outObjectId.
+
+###
 
 ACTION_CALL_INTER_HANDY can be used for a special “no-walk” international-call action; it does not require a location walk and is thus faster.
 The item "phone" is required.
