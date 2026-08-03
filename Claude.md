@@ -48,41 +48,70 @@ Bank actions
 
 Bank actions are all performed in the bank. All action IDs listed in this section thus lead to the same room.
 
+### Take out loans
+
 `bool GameMechanic::takeOutCredit(qPlayer, amountToRaise)`
+
 Call this to take out a loan. Call qPlayer.CalcCreditLimit() to find out how much money can be raised.
 Total amount of money owed is stored in qPlayer.Credit. Note that this is a loan and interest has to be paid.
+
 Recommended action ID: ACTION_RAISEMONEY
 
+### Pay back loan
+
 `bool GameMechanic::payBackCredit(qPlayer, amountToPayBack)`
+
 Call this to pay back your loans. Total amount owed is stored in qPlayer.Credit.
+
 Recommended action ID: ACTION_DROPMONEY
 
+### Emit stock
+
 `bool GameMechanic::emitStock(PLAYER &qPlayer, SLONG neueAktien, SLONG mode)`
+
 Issue new shares. Good way to make more money, however, reduces stock price and more float means competitors could take you over.
 Analyze the code to see how the mode affects how much money is made and by how much the stock drops.
+
 Recommended action ID: ACTION_EMITSHARES
 
+### Set dividend
+
 `bool GameMechanic::setDividend(PLAYER &qPlayer, SLONG dividend)`
+
 Set the dividend for the airline’s stock. Higher dividend costs more money but improves stock price. Note that increases in dividend have a delay before they take effect.
+
 Recommended action ID: ACTION_SET_DIVIDEND
 
+### Buy stock
+
 `bool GameMechanic::buyStock(PLAYER &qPlayer, SLONG airlineNum, SLONG amount)`
+
 Purchase shares in another airline identified by airlineNum. Analyze the code to see how high the bank fee is.
 If commit == false, no action is made. The second return value gives the total amount of money that will be spent.
 Note that stock price will increase.
+
 Recommended action ID: ACTION_BUYSHARES
 
+### Sell stock
+
 `std::pair<bool, __int64> GameMechanic::sellStock(PLAYER &qPlayer, SLONG airlineNum, SLONG amount, bool commit)`
+
 Sell shares held in another airline identified by airlineNum. Analyze the code to see how high the bank fee is.
 If commit == false, no action is made. The second return value gives the total amount of money that will be gained.
 Note that stock price will decrease.
+
 Recommended action ID: ACTION_SELLSHARES
+
+### Overtake airline
 
 `bool GameMechanic::overtakeAirline(PLAYER &qPlayer, SLONG targetAirline, bool liquidate)`
 
 Action for trying to take over another airline via stock acquisition. Airline is taken over with all planes, routes, money and debt. Parameter liquidate can be used to erase airline completely instead.
 The function canOvertakeAirline() checks whether the target is valid, whether you have enough stock (>= 50%), and whether the enemy blocks acquisitation by owning stock from your airline (>= 30%).
+
 Recommended action ID: ACTION_OVERTAKE_AIRLINE
+
+### Other
 
 Action ID ACTION_VISITBANK can be used for a generic action for bank interactions.
 
