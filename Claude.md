@@ -192,14 +192,15 @@ You can pick a freight job using:
 
 Job will be added to qPlayer.Frachten and can be found using outObjectId.
 
-###
+### Call via mobile phone
 
 ACTION_CALL_INTER_HANDY can be used for a special “no-walk” international-call action; it does not require a location walk and is thus faster.
-The item "phone" is required.
+The item "phone" is required. Everything else said about ACTION_CALL_INTERNATIONAL also applies here.
 
 Flight planning
 ----------------
 
+TODO:
 fuel
 empty flight
 
